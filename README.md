@@ -1,32 +1,32 @@
-# FrontForge AI
+# React + TypeScript + Vite
 
-An AI-powered frontend workspace that helps developers generate, improve, preview, and export React components using large language models.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Status
+Currently, two official plugins are available:
 
-🚧 Project initialization (FlyRank AI Frontend Engineering Capstone)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Planned Features
+## React Compiler
 
-- AI-powered React component generation
-- Live component preview
-- Monaco code editor
-- Accessibility review and suggestions
-- Component improvement tools
-- Export generated code
-- Version history
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Tech Stack
+## Expanding the Oxlint configuration
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Zustand
-- Claude API (or compatible LLM)
-- Vitest
-- Vercel
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
 
-## Getting Started
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
 
-Project setup will be added in the next phase.
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
